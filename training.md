@@ -197,6 +197,10 @@ Before getting into the details of the different PetaLibrary tiers or various da
 
 Who is the recommended owner of a PetaLibrary Allocation?
 
+<!-- 
+data-solution-button="off" 
+data-text-failed="Not Quite. " 
+data-text-solved="Correct!"-->
 [( )] Lead Graduate Student
 [(X)] Primary Investigator (PI)
 [( )] Department's SpeedType Manager
