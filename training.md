@@ -8,6 +8,10 @@ version: 0.0.1
 
 tocDepth: 1
 
+//Bootstrap 
+link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css
+script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js
+
 @onload
 window.sendData = async function sendData(payload) {
     console.log("Sending Data");
@@ -101,6 +105,8 @@ window.user_comments='';
 
 @end
 
+
+
 -->
 
 # Research Computing PetaLibrary Training
@@ -151,10 +157,38 @@ The PetaLibrary is a University of Colorado Boulder Research Computing service t
 
 ## Setting Up an Allocation 
 
-<!-- TODO Convert into bootstrap cards -->
 
+<lia-keep>  
 
+<div class="alert alert-primary" role="alert">
+  This is a Bootstrap 5 alert box!
+</div>
 
+<button type="button" class="btn btn-success">Bootstrap Button</button>
+
+    <div class="card-deck">
+        <div class="card border-dark">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            </div>
+        </div>
+        <div class="card border-dark">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            </div>
+        </div>
+        <div class="card border-dark">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            </div>
+        </div>
+    </div>
+</lia-keep>
+
+<!---
 flowchart TD
 
     A@{shape: text, label: "The first step in creating an allocation is determining which of the four PetaLibrary tiers provides the right performance and backup level for your research. Each type will be explained in greater detail in the next section 'Allocation Tiers'." }
@@ -186,10 +220,10 @@ flowchart TD
       C
     end
 
-    A_Plot --> B_Plot
-    B_Plot --> C_Plot
+    A_Plot -> B_Plot
+    B_Plot -> C_Plot
     
-
+--->
 
 
 ---
