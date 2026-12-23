@@ -9,8 +9,8 @@ version: 0.0.1
 tocDepth: 1
 
 //Bootstrap 
-link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css
-script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js
+link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css 
+script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js 
 
 @onload
 window.sendData = async function sendData(payload) {
