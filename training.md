@@ -103,10 +103,10 @@ window.user_comments='';
 
 -->
 
-# Research Computing PetaLibrary Training
+# Research Computing PetaLibrary Basics
 
 <script hidden>
-  sendData({type:"visit", course_title:"PetaLibrary Training", course_url: window.location.href});
+  sendData({type:"visit", course_title:"PetaLibrary Basics", course_url: window.location.href});
   "LIA: wait"
 </script>
 
@@ -552,7 +552,7 @@ evalSubmit();
                 username: user_name, 
                 fullname: fullname, 
                 email: user_email, 
-                course_title:"PetaLibrary Training", 
+                course_title:"PetaLibrary Basics", 
                 course_url: window.location.href, 
                 score: ''+ total_score + "/" + Object.keys(user_scores).length})
     "Scores Sent"
@@ -565,7 +565,7 @@ evalSubmit();
 
 ## Conclusion
 
-**Congratulations! You have completed CURC's PetaLibrary Quick Start Guide!**
+**Congratulations! You have completed CURC's PetaLibrary Basics Guide!**
 
 If you have specific questions about CURC resources, please fill out our [support request form](https://colorado.service-now.com/req_portal?id=ucb_sc_rc_form).
 
@@ -604,7 +604,7 @@ Please provide any comments you would like to share with us on this course:
         sendData({type:"feedback",
                 user_comments: user_comments, 
                 user_rating: user_rating, 
-                course_title:"PetaLibrary Training",  
+                course_title:"PetaLibrary Basics",  
                 course_url: window.location.href});
         document.getElementById("feedback_status").innerHTML = "Submitted";
         "Submit Feedback"
