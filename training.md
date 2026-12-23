@@ -8,9 +8,14 @@ version: 0.0.1
 
 tocDepth: 1
 
+<<<<<<< Updated upstream
 //Bootstrap 
 link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css 
 script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js 
+=======
+link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css 
+script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js
+>>>>>>> Stashed changes
 
 @onload
 window.sendData = async function sendData(payload) {
@@ -105,8 +110,6 @@ window.user_comments='';
 
 @end
 
-
-
 -->
 
 # Research Computing PetaLibrary Training
@@ -155,75 +158,39 @@ The PetaLibrary is a University of Colorado Boulder Research Computing service t
 
 ---
 
-## Setting Up an Allocation 
+## Setting Up an Allocation  
 
+<br>
 
 <lia-keep>  
-
-<div class="alert alert-primary" role="alert">
-  This is a Bootstrap 5 alert box!
-</div>
-
-<button type="button" class="btn btn-success">Bootstrap Button</button>
-
-    <div class="card-deck">
-        <div class="card border-dark">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-        </div>
-        <div class="card border-dark">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-        </div>
-        <div class="card border-dark">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-        </div>
+<div class="row row-cols-1 g-3">
+  <div class="col">
+    <div class="card border-dark">
+      <div class="card-body">
+        <p class="card-title h4">1 | Choose a Tier</p>
+        <p class="card-text">The first step in creating an allocation is determining which of the four PetaLibrary tiers provides the right performance and backup level for your research. Each type will be explained in greater detail in the next section <em>'Choosing an Allocation Tier'</em>.</p>
+      </div>
     </div>
+  </div>
+  <div class="col">
+    <div class="card border-dark">
+      <div class="card-body">
+        <p class="card-title h4">2 | Submit a Request</p>
+        <p class="card-text">Once you have determined the appropriate tier, your next step will be to submit an allocation request using the <a href='https://powerforms.docusign.net/189e8917-6143-431e-ad8a-663bddf6a345?env=na2&acct=088d5d64-ef4d-40bb-acf2-480eabbf546d&accountId=088d5d64-ef4d-40bb-acf2-480eabbf546d'>Docusign Form</a>. Be aware that allocation's are purchased in TB units, with a minimum size of 1TB and a maximum size of 200TB.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card border-dark">
+      <div class="card-body">
+        <p class="card-title h4">3 | Access the Allocation</p>
+        <p class="card-text">After the request has been processed and your allocation has been provisioned, you will want to start using your allocation. The <em>'Accessing an Allocation'</em> section of this tutorial covers how access is granted to an allocation's data storage and tools for transferring data to and from the allocation.</p>
+      </div>
+    </div>
+  </div>
+</div>
 </lia-keep>
 
-<!---
-flowchart TD
-
-    A@{shape: text, label: "The first step in creating an allocation is determining which of the four PetaLibrary tiers provides the right performance and backup level for your research. Each type will be explained in greater detail in the next section 'Allocation Tiers'." }
-
-    B@{shape: text, label: "Once you have determined the appropriate tier, your next step will be to submit an allocation request using the <a href='https://powerforms.docusign.net/189e8917-6143-431e-ad8a-663bddf6a345?env=na2&acct=088d5d64-ef4d-40bb-acf2-480eabbf546d&accountId=088d5d64-ef4d-40bb-acf2-480eabbf546d'>Docusign Form</a>. Be aware that allocation's are purchased in TB units, with a minimum size of 1TB and a maximum size of 200TB." }
-
-    C@{shape: text, label: "After the request has been processed and your allocation has been provisioned, you will want to start using your allocation. The 'Access an Allocation' section of this tutorial covers how access is granted to an allocation's data storage and tools for transferring data to and from the allocation. " }
-
-    style A_Plot fill:#d4e6f1,stroke:#2874a6,stroke-width:2px,color:#154360
-    style A text-align:left
-    style B_Plot fill:#d5f5e3,stroke:#239b56,stroke-width:2px,color:#145a32
-    style B text-align:left
-    style C_Plot fill:#fcf3cf,stroke:#d4ac0d,stroke-width:2px,color:#7d6608
-    style C text-align:left
-
-
-   subgraph A_Plot["Step 1: Choose a Tier"]
-      direction LR
-      A
-    end
-
-    subgraph B_Plot["Step 2: Submit a Request"]
-      direction LR
-      B
-    end
-
-    subgraph C_Plot["Step 3: Access the Allocation"]
-      direction LR
-      C
-    end
-
-    A_Plot -> B_Plot
-    B_Plot -> C_Plot
-    
---->
 
 
 ---
@@ -232,55 +199,24 @@ flowchart TD
 
 Before getting into the details of the different PetaLibrary tiers or various data transfer tools, it is important to understand the different roles that govern access to the allocation. Those roles are the owner, the technical contact, and the billing contact. 
 
-<!-- TODO - Consider converting into a table -->
-
----
-
-<section>
-#### Owner - Required 
-* Holds full authority over all allocation changes, including file permissions, storage size, and data deletion.
-* Takes sole responsibility for PetaLibrary expenses and payments.
-* Serves as the only role authorized to designate a new owner or close an allocation.
-* Can appoint Technical and Billing contacts to act as delegates for normal operations.
-* **Recommended Assignee**: PI, Faculty Advisor, or Researcher
-</section>
-
----
-
-<section>
-#### Technical Contact - Optional
-* Authorized to make almost any operational change that the owner can make, except for closing an allocation or designating a new owner.
-* Excluded from billing-related communications.
-* **Recommended Assignee**: Lab Manager, Lead Graduate Student
-</section>
-
----
-
-<section>
-#### Billing Contact - Optional
-* Shares the exact same operational permissions as the Technical Contact.
-* Receives all billing-related messaging, such as annual invoices and renewal notices.
-* **Recommended Assignee**: Department Accountant or SpeedType Manager 
-</section>
+<!-- data-sortable="false" -->
+| Role | Status | File & Storage Changes | Allocation Lifecycle & Delegation | Billing & Communications | Recommended Assignee |
+| --- | --- | --- | --- | --- | --- |
+| **Owner** | Required | Full authority (file permissions, storage size, data deletion). | Sole authority to transfer ownership or close the allocation; may delegate normal operations. | Solely responsible for PetaLibrary expenses and payments. | PI, Faculty Advisor, or Researcher |
+| **Technical Contact** | Optional | Same as Owner | Cannot transfer ownership or close the allocation. | Excluded from billing communications. | Lab Manager, Lead Graduate Student |
+| **Billing Contact** | Optional | Same as Owner | Cannot transfer ownership or close the allocation. | Receives all billing messages (invoices, renewal notices). | Department Accountant or SpeedType Manager |
 
 ---
 
 > [!IMPORTANT]
-> We strongly advise against listing students as allocation Owners, as their graduation complicates future allocation management.
+> We strongly advise against listing students as allocation Owners, as their eventual graduation complicates future allocation management.
 
 
 ---
 
 ### ✏ Knowledge Check 1
 
-<div style="width:45%; margin: 15px 2.5%; float:left; ">
-
-![Two researchers collaborate in a detailed cartoon data center featuring a central "PETALIBRARY" server. The high-capacity storage hub is smiling, with its side panel clearly showing "PETABYTES 100+ PB" amid other scientific data icons.](img/PetaLibrary_Banner.png)<!-- style="border:solid black 1px; border-radius: 15px;" -->
-
-</div>
-
-
-<div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; float:left; margin: 15px 2.5%;" >
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 
 Who is the recommended owner of a PetaLibrary Allocation?
 
@@ -316,8 +252,6 @@ if ("@input" === "1") {
 <div id="roles_question_responses"></div>
 
 </div>
-<div style="clear:both"></div>
-
 
 ---
 
@@ -475,8 +409,6 @@ if("@input" === "0"){
 </div>
 
 
-
-
 ---
 
 ## Accessing an Allocation
@@ -485,13 +417,11 @@ Access to a PetaLibrary allocation is securely managed using a **Linux Access Gr
 
 When an allocation is created, it is assigned to either an existing RC group or a newly created one. To grant a new researcher access to the files:
 
-<!--- TODO: Convert to a diagram/flowchart --->
 
 1. The user must first create a Research Computing account.
 2. The PetaLibrary **Owner** or **Technical Contact** must submit a support ticket requesting the user be added to the Linux group.
 3. In the request, specify the name of the PetaLibrary allocation. This is especially important for users who are listed as an Owner or Technical Contact on multiple allocations. 
 
-<!--- TODO: Provide additional information on management of File Permissions --->
 > [!NOTE]
 > Individual file permissions within the allocation are still controlled by standard Linux commands (e.g. `chmod`). It is up to the allocation's users to manage file permissions, but the User Support Team can provide guidance and assistance via the [Support Request Form](https://colorado.service-now.com/req_portal?id=ucb_sc_rc_form). 
 
@@ -514,7 +444,6 @@ Depending on your workflow, there are several ways to move data in and out of yo
 --- 
 
 ### ✏ Knowledge Check 3
-
 
 <div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 
@@ -576,7 +505,6 @@ if(check == 3){
 
 
 ## Knowledge Check Results
-
 
 <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
 
@@ -695,7 +623,7 @@ Please provide any comments you would like to share with us on this course:
         sendData({type:"feedback",
                 user_comments: user_comments, 
                 user_rating: user_rating, 
-                course_title:"PetaLibrary Quickstart Guide", 
+                course_title:"PetaLibrary Training",  
                 course_url: window.location.href});
         document.getElementById("feedback_status").innerHTML = "Submitted";
         "Submit Feedback"
