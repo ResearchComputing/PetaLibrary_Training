@@ -8,10 +8,6 @@ version: 0.0.1
 
 tocDepth: 1
 
-link:     https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css 
-script:   https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js
-
-
 @onload
 window.sendData = async function sendData(payload) {
     console.log("Sending Data");
@@ -158,31 +154,17 @@ The PetaLibrary is a University of Colorado Boulder Research Computing service t
 <br>
 
 <lia-keep>  
-<div class="row row-cols-1 g-3">
-  <div class="col">
-    <div class="card border-dark">
-      <div class="card-body">
-        <p class="card-title h4">1 | Choose a Tier</p>
-        <p class="card-text">The first step in creating an allocation is determining which of the four PetaLibrary tiers provides the right performance and backup level for your research. Each type will be explained in greater detail in the next section <em>'Choosing an Allocation Tier'</em>.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card border-dark">
-      <div class="card-body">
-        <p class="card-title h4">2 | Submit a Request</p>
-        <p class="card-text">Once you have determined the appropriate tier, your next step will be to submit an allocation request using the <a href='https://powerforms.docusign.net/189e8917-6143-431e-ad8a-663bddf6a345?env=na2&acct=088d5d64-ef4d-40bb-acf2-480eabbf546d&accountId=088d5d64-ef4d-40bb-acf2-480eabbf546d'>Docusign Form</a>. Be aware that allocation's are purchased in TB units, with a minimum size of 1TB and a maximum size of 200TB.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card border-dark">
-      <div class="card-body">
-        <p class="card-title h4">3 | Access the Allocation</p>
-        <p class="card-text">After the request has been processed and your allocation has been provisioned, you will want to start using your allocation. The <em>'Accessing an Allocation'</em> section of this tutorial covers how access is granted to an allocation's data storage and tools for transferring data to and from the allocation.</p>
-      </div>
-    </div>
-  </div>
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
+    <p style="font-weight:bold; font-size:1.15em">1 | Choose a Tier</p>
+    <p>The first step in creating an allocation is determining which of the four PetaLibrary tiers provides the right performance and backup level for your research. Each type will be explained in greater detail in the next section <em>'Choosing an Allocation Tier'</em>.<p>
+</div>
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
+    <p style="font-weight:bold; font-size:1.15em">2 | Submit a Request</p>
+    <p>Once you have determined the appropriate tier, your next step will be to submit an allocation request using the <a href='https://powerforms.docusign.net/189e8917-6143-431e-ad8a-663bddf6a345?env=na2&acct=088d5d64-ef4d-40bb-acf2-480eabbf546d&accountId=088d5d64-ef4d-40bb-acf2-480eabbf546d'>Docusign Form</a>. Be aware that allocation's are purchased in TB units, with a minimum size of 1TB and a maximum size of 200TB.</p>
+</div>
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
+    <p style="font-weight:bold; font-size:1.15em">3 | Access the Allocation</p>
+    <p>After the request has been processed and your allocation has been provisioned, you will want to start using your allocation. The <em>'Accessing an Allocation'</em> section of this tutorial covers how access is granted to an allocation's data storage and tools for transferring data to and from the allocation.</p>
 </div>
 </lia-keep>
 
