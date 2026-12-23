@@ -1,39 +1,28 @@
 <!--
 
-script:  https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js
+persistent: true 
 
+icon: img/rc_logo.png
+
+version: 0.0.1
+
+tocDepth: 1
 
 @onload
-window.sendData = async function sendData({url='https://script.google.com/macros/s/AKfycbzoho4vFdv5J2e06WGnIOhRW5O0VPAMeMRK9t55oyiGXMJo8Z0OlSC-hIS2Ju30le3xUA/exec', username, email, course, question, value}) {
-   //This script will transmit the user's credentials to the associated Google App Script & Google Sheet
-   // TODO - Make sure to add new tabs to the training sheet (See Confluence Page for Link to Google Sheet)
-     // <TRAINING_NAME>_SCORES - Tracks when a user correctly answers a question / knowledge check
-     // <TRAINING_NAME>_VISITS - Tracks when a user visits a section of the training
-   //You can instead create a new Google Sheet for tracking course interaction using the template linked in Confluence, but make sure to update url above to use the new Google Sheet's App Script
-   
-  //Only transmit data if a valid email has been given
-  if(email.endsWith(".edu") || email.endsWith(".gov") || email.startsWith("anon_")){
-    // We inject the captured selection into your JSON
-    const payload = `{
-        "username" : "${username}",
-        "email" : "${email}", 
-        "course" : "${course}",
-        "question" : "${question}",
-        "value" : "${value}"
-    }`;
+window.sendData = async function sendData(payload) {
+    console.log("Sending Data");
 
+    let url='https://default3ded8b1b070d462982e4c0b019f460.57.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/31/workflows/9499ed4abd1444a48784c1c51add2e97/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=bFCTV0SCLuJDFDba8BkG9VaLR9VAo6187MAoa8dm13I';
     try {
         const response = await fetch(url, {
             method: 'POST',
-            mode: 'no-cors',
+            
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: payload,
+            body: JSON.stringify(payload),
         });
-        
-        // Note: With 'no-cors', we cannot read response.text(), but the request sends.
-        console.log("Request sent successfully to Google Sheets");
+        console.log("Request sent successfully to Power Automate");
         send.lia("true")
         return "Submission Successful"; 
     } catch (error) {
@@ -42,61 +31,84 @@ window.sendData = async function sendData({url='https://script.google.com/macros
         send.lia("Update Failed", [], false)
         return "Error sending data";
     }
-  }
-  else{
-    console.log("Invalid Email")
-  }
 }
 
-window.user_name="anon_" + Math.floor(Math.random() * 1000000);
-window.user_email=window.user_name + "email.edu"
+//This function checks the users current progress through the knowledge checks
+// and any other required materials before revealing the "Submit Scores" button
+// at the end of the tutorial
+window.evalSubmit = function evalSubmit(){
+    
+    let showSubmit=true;
+    let checklist="";
 
-mermaid.initialize({ startOnLoad: false,  flowchart: { wrappingWidth: 400, subGraphTitleMargin: {"top": 15,"bottom": 0} } });
+    /* 
+    * Note - This script doesn't verify the RC Username. The user may not have one when completing this
+    *        tutorial. But this check could be added to enforce the creation of an RC account. 
+    */
 
+    //Verify Full Name has been set
+    if(fullname.startsWith("anon_")){
+        checklist+="<li>Enter your Full Name</li>";
+        showSubmit=false;
+    }
 
-@end
+    //Verify user email has been set
+    if(user_email.startsWith("anon_")){
+        checklist+="<li>Enter an Institutional Email</li>";
+        showSubmit=false;
+    }
 
-@mermaid: @mermaid_(@uid,```@0```)
+    let total_score=0;
+    for (const key in user_scores) {
+        total_score+=user_scores[key].score;
+    }
 
-@mermaid_
-<script run-once="true" modify="false" style="display:block; background: white">
-async function draw () {
-    const graphDefinition = `@1`;
-    const { svg } = await mermaid.render('graphDiv_@0', graphDefinition);
-    send.lia("HTML: "+svg);
-    send.lia("LIA: stop")
+    //Verify all questions have been correctly answered
+    if(total_score !== Object.keys(user_scores).length){
+        checklist+="<li>Finish all Knowledge Checks</li>";
+        showSubmit=false;
+    }
+
+    if(showSubmit){
+        document.getElementById("submit_scores").hidden = false;
+        document.getElementById("warn_to_complete").hidden = true;
+    }
+    else{
+        document.getElementById("submit_scores").hidden = true;
+        document.getElementById("warn_to_complete").hidden = false;
+    }
+        
+    document.getElementById("check_list_to_submit").innerHTML = checklist;
+    
+}
+
+//User Information
+window.user_name="anon_user";
+window.user_email="anon_email";
+window.fullname="anon_no_name";
+
+//User Knowledge Check Scores TODO
+window.user_scores={
+  ROLES_OWNERSHIP:{score:0, question:"Knowledge Check 1.1", slide:"✏-Knowledge-Check-1"},
+  TIER_SELECTION:{score:0, question:"Knowledge Check 2.1", slide:"✏-Knowledge-Check-2"},
+  BACKUP_RESPONSIBILITY:{score:0, question:"Knowledge Check 2.2", slide:"✏-Knowledge-Check-2"},
+  PL_ADD_COLLABORATORS:{score:0, question:"Knowledge Check 3.1", slide:"✏-Knowledge-Check-3"}
 };
 
-draw()
-"LIA: wait"
-</script>
+//User Feedback
+window.user_rating='';
+window.user_comments='';
+
 @end
-
-@mermaid_eval: @mermaid_eval_(@uid)
-
-@mermaid_eval_
-<script>
-async function draw () {
-    const graphDefinition = `@input`;
-    const { svg } = await mermaid.render('graphDiv_@0', graphDefinition);
-    console.html(svg);
-    send.lia("LIA: stop")
-};
-
-draw()
-"LIA: wait"
-</script>
-@end
-
-persistent: true
-
-icon: img/rc_logo.png
-
-version: 0.0.1
 
 -->
 
 # Research Computing PetaLibrary Training
+
+<script hidden>
+  sendData({type:"visit", course_title:"PetaLibrary Training", course_url: window.location.href});
+  "LIA: wait"
+</script>
 
 Unlock the potential of your data with this introductory training on Research Computing's PetaLibrary service, designed to help you efficiently store, share, and archive research data. You will learn:
 
@@ -104,94 +116,12 @@ Unlock the potential of your data with this introductory training on Research Co
  * how to manage data access and file permissions
  * and how to integrate PetaLibrary into your active research workflows! 
 
-<div style="width:45%; margin: 15px 2.5%; float:left;">
+<div style="width:50%; margin: 15px auto;">
 
 ![Two researchers collaborate in a detailed cartoon data center featuring a central "PETALIBRARY" server. The high-capacity storage hub is smiling, with its side panel clearly showing "PETABYTES 100+ PB" amid other scientific data icons.](img/PetaLibrary_Banner.png)<!-- style="border:solid black 1px; border-radius: 15px;" -->
 
 </div>
 
-<div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; float:left; margin: 15px 2.5%;" >
-
-**Please enter your Research Computing account information: **
-
-Do you have an existing RC account? 
-
-<script input="radio" value="Select Yes or No" options="YES|NO">
-  //If yes, reveal the username option
-  if("@input" === "YES"){
-    document.getElementById("username").hidden = false;
-    "YES"
-  }
-  else if ("@input" === "NO"){
-    document.getElementById("username").hidden = true;
-    "NO"
-  }
-  else{
-    "Select Yes or No"
-  }
- 
-</script>
-
-<div id="username" hidden>
-
-Research Computing username: 
-
-<script input="text" placeholder="buff1234" >
-  let user_name_temp = "@input"
-  if(user_name_temp){
-    user_name = user_name_temp
-    user_name_temp
-  }
-  else{
-    "Enter username"
-  }
-
-</script>
-</div>
-
-Institutional email address: 
-
-<script input="email" placeholder="e.g. Ralphie@colorado.edu" >
-  let user_email_temp = "@input"
-
-  if(user_email_temp){
-    if(user_email_temp.endsWith(".edu") || user_email_temp.endsWith(".gov")){
-      user_email = user_email_temp
-    }
-    else{
-      document.getElementById("email_warning").innerHTML="WARNING - Please enter an institutional email (.edu) or government email (.gov)"
-    }
-    user_email_temp
-  }
-  else{
-    "Enter institutional email"
-  }
-
-</script>
-
-<div id="email_warning" style="color:red">
-
-</div>
-
-<br>
-
-
-
-<script input="submit" default="Submit" style="display:block; text-align:center;"  >
-  if(user_email.endsWith(".edu") || user_email.endsWith(".gov")){
-    let currentDate = new Date();
-    sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"START", value: currentDate.toLocaleString()})
-    "Information Saved"
-  }
-  else{
-    "Please enter a valid institutional email"
-  }
-</script>
-
-
-</div>
-
-<div style="clear:both"></div>
 
 > [!IMPORTANT] 
 > We aim to make our online resources accessible to everyone. If you encounter any barriers in the materials contained in this tutorial, please report them through our [support request form](https://colorado.service-now.com/req_portal?id=ucb_sc_rc_form).
@@ -199,12 +129,6 @@ Institutional email address:
 ---
 
 ## Overview
-
-<script hidden>
- let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_VISITS", question:"OVERVIEW", value: currentDate.toLocaleString()})
-  "LIA: wait"
-</script>
 
 The PetaLibrary is a University of Colorado Boulder Research Computing service that supports the storage, archival, and sharing of research data. It is available to any researcher affiliated with the University of Colorado System (Boulder, Anschutz, Denver, Colorado Springs) at an internal cost rate. It is available at an external cost rate to researchers from other RMACC institutions. 
 
@@ -227,7 +151,9 @@ The PetaLibrary is a University of Colorado Boulder Research Computing service t
 
 ## Setting Up an Allocation 
 
-```mermaid @mermaid
+<!-- TODO Convert into bootstrap cards -->
+
+
 
 flowchart TD
 
@@ -263,7 +189,7 @@ flowchart TD
     A_Plot --> B_Plot
     B_Plot --> C_Plot
     
-```
+
 
 
 ---
@@ -311,7 +237,7 @@ Before getting into the details of the different PetaLibrary tiers or various da
 
 ---
 
-### ✏ Knowledge Check
+### ✏ Knowledge Check 1
 
 <div style="width:45%; margin: 15px 2.5%; float:left; ">
 
@@ -344,8 +270,7 @@ if("@input" === "0" ){
 document.getElementById("roles_question_responses").innerHTML = response
 
 if ("@input" === "1") {
-  let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"ROLES_OWNERSHIP", value: currentDate.toLocaleString()})
+  user_scores["ROLES_OWNERSHIP"].score=1;
   send.lia("true")
 } else {
   send.lia("")
@@ -428,16 +353,10 @@ Provides all the benefits of the Archive tier plus an added layer of protection 
 
 ---
 
-### ✏ Knowledge Check
+### ✏ Knowledge Check 2
 
-<div style="width:45%; margin: 15px 2.5%; float:left; ">
-
-![Two researchers collaborate in a detailed cartoon data center featuring a central "PETALIBRARY" server. The high-capacity storage hub is smiling, with its side panel clearly showing "PETABYTES 100+ PB" amid other scientific data icons.](img/PetaLibrary_Banner.png)<!-- style="border:solid black 1px; border-radius: 15px;" -->
-
-</div>
-
-
-<div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; float:left; margin: 15px 2.5%;" >
+{{0}}
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 
 <!-- 
 data-solution-button="off" 
@@ -460,8 +379,7 @@ if ("@input" === "0") {
 document.getElementById("tier_question_responses").innerHTML = response
 
 if ("@input" === "0") {
-  let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"TIER_SELECTION", value: currentDate.toLocaleString()})
+  user_scores["TIER_SELECTION"].score=1;
   send.lia("true")
 } else {
   send.lia("")
@@ -472,8 +390,12 @@ if ("@input" === "0") {
 
 <div id="tier_question_responses"></div>
 
+</div>
+
 --- 
 
+{{1}}
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 Who is responsible for ensuring data stored in a PetaLibrary Allocation is backed-up?  
 
 <!-- 
@@ -505,8 +427,7 @@ if ("@input" === "2") {
 document.getElementById("data_backup_question_responses").innerHTML = response
 
 if("@input" === "0"){
-  let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"BACKUP_RESPONSIBILITY", value: currentDate.toLocaleString()})
+  user_scores["BACKUP_RESPONSIBILITY"].score=1;
   send.lia("true")
 } else { send.lia("")}
 
@@ -519,7 +440,6 @@ if("@input" === "0"){
 
 </div>
 
-<div style="clear:both"></div>
 
 
 
@@ -559,15 +479,10 @@ Depending on your workflow, there are several ways to move data in and out of yo
 
 --- 
 
-### ✏ Knowledge Check
+### ✏ Knowledge Check 3
 
-<div style="width:45%; margin: 15px 2.5%; float:left; ">
 
-![Two researchers collaborate in a detailed cartoon data center featuring a central "PETALIBRARY" server. The high-capacity storage hub is smiling, with its side panel clearly showing "PETABYTES 100+ PB" amid other scientific data icons.](img/PetaLibrary_Banner.png)<!-- style="border:solid black 1px; border-radius: 15px;" -->
-
-</div>
-
-<div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; float:left; margin: 15px 2.5%;" >
+<div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 
 Which PetaLibrary Role has authorization to approve access to an allocation's files and directories? (Select all that apply)  
 
@@ -612,13 +527,11 @@ if (@input[3] == "1") {
 document.getElementById("pl_add_collaborators_question_responses").innerHTML = response
 
 if(check == 3){
-  let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"PL_ADD_COLLABORATORS", value: currentDate.toLocaleString()})
+    user_scores["PL_ADD_COLLABORATORS"].score=1;
   send.lia("true")
 } else { send.lia("")}
 
 //Note - the wait line is required for lia to properly use the send option to the quiz
-
 "LIA: wait"
 </script>
 
@@ -626,71 +539,136 @@ if(check == 3){
 
 </div>
 
-<div style="clear:both"></div>
 
+
+## Knowledge Check Results
+
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+
+<div style="flex: 1; min-width: 280px; border: 1px solid black; border-radius: 15px; padding: 10px;">
+
+<p style="text-align: center; font-size: 1.25em; font-weight: bold;">Knowledge Check Scores</p>
+
+<script style="padding: 11px; background-color: transparent;">
+let score_msg = '<!-- data-sortable="false" -->| Question | Score |\n|--:|:--|\n';
+let total_score = 0;
+for (const key in user_scores) {
+  total_score += user_scores[key].score;
+  score_msg += "|[" + user_scores[key].question + "](#" + user_scores[key].slide + ")|" + user_scores[key].score + "|\n";
+}
+score_msg += "|**Final Score**|" + total_score + "/" + Object.keys(user_scores).length + "|\n";
+
+evalSubmit();
+"LIASCRIPT: " + score_msg;
+</script>
+
+</div>
+
+<div style="flex: 1; min-width: 280px; border: 1px solid black; border-radius: 15px; padding: 10px;">
+
+<p style="text-align: center; font-size: 1.25em; font-weight: bold;">User Information</p>
+
+<!--- WARNING/NOTE - The compressed format of the table below is needed to ensure LiaScript properly parses the mix of html and LiaScript formatted markdown. If this is expanded for readability, it will break the interpreter --->
+
+<!-- data-sortable="false" -->
+| Attribute | Value |
+| ---: | :--- |
+| Full Name | <script input="text" placeholder="Jane Doe">let fullname_temp = "@input"; if (fullname_temp) { fullname = fullname_temp; evalSubmit(); fullname_temp; } else { evalSubmit(); "Enter Full Name"; }</script> |
+| RC Username | <script input="text" placeholder="ralp1234">let user_name_temp = "@input"; if (user_name_temp) { user_name = user_name_temp; evalSubmit(); user_name_temp; } else { evalSubmit(); "Enter Username"; }</script> |
+| Email | <script input="email" placeholder="e.g. ralphie@colorado.edu">let user_email_temp = "@input"; if (user_email_temp) { if (user_email_temp.endsWith(".edu") || user_email_temp.endsWith(".gov")) { user_email = user_email_temp; document.getElementById("score_email_warning").innerHTML = ""; } else { document.getElementById("score_email_warning").innerHTML = "WARNING - Please enter an institutional email (.edu) or government email (.gov)"; } evalSubmit(); user_email_temp; } else { evalSubmit(); "Enter Email"; }</script> |
+
+<p id="score_email_warning" style="color: red;"></p>
+
+</div>
+
+</section>
+
+---
+
+<div style="width:50%; border: solid black 1px; padding:10px; border-radius: 15px; margin: auto;" >
+
+<p style="text-align: center; font-size: 1.25em; font-weight: bold;">Submit Scores</p>
+
+<div id='warn_to_complete' style='padding-left:30px;font-weight:bold;'>
+  <p> To submit your scores, you must first: </p>
+   <ul style='padding-left:30px' id="check_list_to_submit">
+  </ul>
+</div>
+
+<div id='submit_scores' >
+
+<script input="submit" default="Submit Scores" style="display:block; text-align:center;"  >
+
+    let total_score=0;
+    for (const key in user_scores) {
+        total_score+=user_scores[key].score;
+    }
+
+    sendData({type:"scores",
+                username: user_name, 
+                fullname: fullname, 
+                email: user_email, 
+                course_title:"PetaLibrary Training", 
+                course_url: window.location.href, 
+                score: ''+ total_score + "/" + Object.keys(user_scores).length})
+    "Scores Sent"
+</script>
+</div>
+
+</div>
 
 ---
 
 ## Conclusion
 
-<script hidden>
- let currentDate = new Date();
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_VISITS", question:"CONCLUSION", value: currentDate.toLocaleString()})
-  "LIA: wait"
-</script>
-
-
-**Congratulations! You have completed CURC's PetaLibrary Training!**
+**Congratulations! You have completed CURC's PetaLibrary Quick Start Guide!**
 
 If you have specific questions about CURC resources, please fill out our [support request form](https://colorado.service-now.com/req_portal?id=ucb_sc_rc_form).
 
-To learn more about Research Computing, con`sider:
+To learn more about Research Computing, consider:
 
 * Reading the [Online Documentation](https://curc.readthedocs.io/en/latest/getting_started/navigating_docs.html).
 * Attending a [Workshop Training Session or Consult Hours](https://curc.readthedocs.io/en/latest/getting_started/trainings_and_consults/index.html).
 
 --- 
 
-
 <div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 0 auto;" >
 
 Please let us know how useful you found this online training: 
-
-  [(2)] Very useful
-  [(1)] Somewhat useful
-  [(0)] Neutral 
-  [(-1)] Not so useful
-  [(-2)] Not very useful
-<script>
-  let choices = @input;
-  for (const [key, value] of Object.entries(choices)) {
-    if(value === 1){
-      sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"REVIEW_SCORE", value: key })
-      send.lia("Feedback Sent", [], false)
-      break;
-    }
-  }
-
+<br> 
+<script input="select" aria-label="choose an option" value="" options="Very useful | Somewhat useful | Neutral | Not so useful | Not very useful">
+    let user_rating_temp = "@input"; 
+    if (user_rating_temp) { 
+        user_rating = user_rating_temp;  
+        user_rating_temp; }
+    else { 
+         "Select a rating"; }
 </script>
 
-</div>
-
 <br>
-
-<div style="width:40%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 0 auto;" >
 
 Please provide any comments you would like to share with us on this course: 
 
 [[___ ___ ___ ___]]
 <script>
-  let feedback= `@input`
-  feedback = feedback.replace(/(\r\n|\n|\r)/g, "_"); //Google Script wont accept breaks, must replace with "_" to ensure the data is received/saved.
-  sendData({username: user_name, email: user_email, course:"PETALIBRARY_SCORES", question:"COMMENTS", value: feedback})
-  send.lia("Feedback Sent", [], false)
-  "LIA: wait"
+  let user_comments_temp=`@input`
+  if(user_comments_temp){
+    user_comments=user_comments_temp;
+  }
+
+  if(user_comments !== "" || user_rating !== ""){
+        sendData({type:"feedback",
+                user_comments: user_comments, 
+                user_rating: user_rating, 
+                course_title:"PetaLibrary Quickstart Guide", 
+                course_url: window.location.href});
+        document.getElementById("feedback_status").innerHTML = "Submitted";
+        "Submit Feedback"
+    }
 </script>
 
+<p> Feedback Status: <span id="feedback_status" style="font-weight:bold">Pending Submission...</span></p>
 
 </div>
 
-<div style="clear:both"></div>
