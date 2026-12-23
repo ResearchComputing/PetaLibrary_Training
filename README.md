@@ -1,10 +1,11 @@
-# PetaLibrary Online Training
+# PetaLibrary Basics
 
-Unlock the potential of your data with this introductory training on Research Computing's PetaLibrary service, designed to help you efficiently store, share, and archive research data. You will learn:
+Unlock the potential of your data with this introductory training on Research Computing's PetaLibrary service, designed to help you understand the basics of PetaLibrary and determine if its the right storage solution to support your research. 
 
- * about the different storage tiers
- * how to manage data access and file permissions
- * and how to integrate PetaLibrary into your active research workflows! 
+Topics Include:
+ * Choosing the right allocation tier
+ * Deciding on managerial roles 
+ * Controlling data access  
 
 
 **Do not remove the accessibility notice below!**
