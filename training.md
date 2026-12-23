@@ -321,12 +321,12 @@ Provides all the benefits of the Archive tier plus an added layer of protection 
 {{0}}
 <div style="width:80%; border: solid black 1px; padding:10px; border-radius: 15px; margin: 15px 10%;" >
 
+Which PetaLibrary tier is required if you need to access your data storage from an Alpine or Blanca compute node?
+
 <!-- 
 data-solution-button="off" 
 data-text-failed="Not Quite." 
 data-text-solved="Correct! "-->
-Which PetaLibrary tier is required if you need to access your data storage from an Alpine or Blanca compute node?
-
 [(X)] Active (or Active + Archive)
 [( )] Archive
 [( )] Archive + DR
